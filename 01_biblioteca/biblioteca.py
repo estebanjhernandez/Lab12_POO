@@ -41,8 +41,9 @@ class Biblioteca:
         return libro
     return None
   
-  def listar_disponible(self) -> list[Libro]:
-    return [libro for libro in self.libros if "Estado: Disponible" in libro.mostrar_info()]
+  def listar_disponible(self):
+    return [libro for libro in self.libros if libro._disponible == True]
+
 
   def prestar_por_titulo(self, titulo: str) -> bool:
     libro = self.buscar_por_titulo(titulo)
